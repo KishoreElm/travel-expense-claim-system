@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  EMPLOYEE
+}
+
+enum ClaimStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  PAID
+}
+
+model User {
+  id            String   @id @default(uuid())
+  name          String
+  email         String   @unique
+  passwordHash  String
+  role          Role     @default(EMPLOYEE)
+  companyId     String?
+  createdAt     DateTime @default(now())
+  
+  claims        TravelClaim[]
+}
+
+model Category {
+  id        String   @id @default(uuid())
+  name      String
+  expenses  ExpenseLineItem[]
+}
+
+model TravelClaim {
+  id          String   @id @default(uuid())
+  travelName  String
+  startDate   DateTime
+  endDate     DateTime
+  totalAmount Decimal
+  status      ClaimStatus @default(PENDING)
+  rejectionReason String?
+  
+  employeeId  String
+  employee    User     @relation(fields: [employeeId], references: [id])
+  
+  expenses    ExpenseLineItem[]
+  createdAt   DateTime @default(now())
+}
+
+model ExpenseLineItem {
+  id            String   @id @default(uuid())
+  dateOfExpense DateTime
+  amount        Decimal
+  description   String?
+  
+  billPhotoData Bytes
+  photoMimeType String
+  
+  claimId       String
+  claim         TravelClaim @relation(fields: [claimId], references: [id])
+  
+  categoryId    String
+  category      Category    @relation(fields: [categoryId], references: [id])
+}
