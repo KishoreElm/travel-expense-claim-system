@@ -44,7 +44,7 @@ export default function AdminDashboardCharts({ categoryData, monthlyData }: Admi
                                 ))}
                             </Pie>
                             <Tooltip
-                                formatter={(value: number | undefined) => [value !== undefined ? `$${value.toLocaleString()}` : '$0', 'Total Amount']}
+                                formatter={(value: number | undefined) => [value !== undefined ? `₹${value.toLocaleString()}` : '₹0', 'Total Amount']}
                                 contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
                             />
                             <Legend verticalAlign="bottom" height={36} />
@@ -70,11 +70,11 @@ export default function AdminDashboardCharts({ categoryData, monthlyData }: Admi
                                 axisLine={false}
                                 tickLine={false}
                                 tick={{ fill: '#9ca3af', fontSize: 12 }}
-                                tickFormatter={(value) => `$${value}`}
+                                tickFormatter={(value) => `₹    ${value}`}
                             />
                             <Tooltip
                                 cursor={{ fill: '#f9fafb' }}
-                                formatter={(value: number | undefined) => [value !== undefined ? `$${value.toLocaleString()}` : '$0', 'Amount']}
+                                formatter={(value: number | undefined) => [value !== undefined ? `₹${value.toLocaleString()}` : '₹0', 'Amount']}
                                 contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
                             />
                             <Bar

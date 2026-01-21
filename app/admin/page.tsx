@@ -113,14 +113,14 @@ export default async function AdminDashboardPage() {
                 />
                 <StatsCard
                     title="Total Expenses"
-                    value={`$${totalAmount.toLocaleString()}`}
+                    value={`₹${totalAmount.toLocaleString()}`}
                     icon={CreditCard}
                     description="Accumulated amount"
                     colorClass="bg-indigo-50 border-indigo-100"
                 />
                 <StatsCard
                     title="Avg Claim Size"
-                    value={`$${totalClaims > 0 ? (totalAmount / totalClaims).toFixed(2) : 0}`}
+                    value={`₹${totalClaims > 0 ? (totalAmount / totalClaims).toFixed(2) : 0}`}
                     icon={TrendingUp}
                     description="Per claim average"
                 />

@@ -44,7 +44,7 @@ export default function EmployeeDashboardCharts({ statusData }: EmployeeChartsPr
                             ))}
                         </Pie>
                         <Tooltip
-                            formatter={(value: number | undefined) => [value !== undefined ? `$${value.toLocaleString()}` : '$0', 'Amount']}
+                            formatter={(value: number | undefined) => [value !== undefined ? `₹${value.toLocaleString()}` : '$0', 'Amount']}
                             contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
                         />
                         <Legend verticalAlign="bottom" height={36} />

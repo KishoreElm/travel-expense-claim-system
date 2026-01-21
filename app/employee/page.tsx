@@ -81,21 +81,21 @@ export default async function EmployeeDashboardPage() {
                 />
                 <StatsCard
                     title="Pending"
-                    value={`$${pendingAmount.toLocaleString()}`}
+                    value={`₹${pendingAmount.toLocaleString()}`}
                     icon={AlertCircle}
                     description="Awaiting approval"
                     colorClass="bg-amber-50 border-amber-100"
                 />
                 <StatsCard
                     title="Approved"
-                    value={`$${approvedAmount.toLocaleString()}`}
+                    value={`₹${approvedAmount.toLocaleString()}`}
                     icon={CheckCircle}
                     description="Ready for payment"
                     colorClass="bg-green-50 border-green-100"
                 />
                 <StatsCard
                     title="Total Reimbursed"
-                    value={`$${paidAmount.toLocaleString()}`}
+                    value={`₹${paidAmount.toLocaleString()}`}
                     icon={CreditCard}
                     description="Already paid"
                     colorClass="bg-indigo-50 border-indigo-100"
